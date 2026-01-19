@@ -1,0 +1,844 @@
+/*
+ * Assignment Criteria:
+ * - Consistent Code Style (indentation, lowercase, html5 semantic tags)
+ * - Mobile First Responsive Web Design (no horizontal scroll)
+ * - All CSS in stylesheet
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    /* Color Variables */
+    --primary-color: #5e5bf0; /* Purple */
+    --accent-color: #fee89e; /* Yellow */
+    --highlight-red: #ff4757;
+    --highlight-mint: #55efc4;
+    --text-dark: #1e1e1e;
+    --text-grey: #636e72;
+    --bg-white: #ffffff;
+    --bg-light: #f9f9f9;
+    
+    --font-main: 'Inter', sans-serif;
+    --container-width: 1200px;
+}
+
+/* Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    line-height: 1.5;
+    color: var(--text-dark);
+    background-color: var(--bg-white);
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Reusable Classes */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: transform 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.btn-primary.large {
+    padding: 14px 40px;
+    font-size: 1.1rem;
+}
+
+/* Header */
+.main-header {
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    background-color: rgba(255, 255, 255, 0.95);
+    z-index: 1000;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mobile-menu-icon {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    order: 1; /* First item on mobile? Or standard layout */
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: #333;
+    order: 2; /* Center or adjacent */
+}
+
+.sign-in-btn {
+    order: 3;
+}
+
+/* Mobile: [Menu] [Logo] ... [Sign In] */
+@media (max-width: 991px) {
+    .mobile-menu-icon {
+        display: block;
+        order: 1;
+        margin-right: 15px;
+    }
+    
+    .logo {
+        order: 2;
+        margin-right: auto; /* Push Sign In to far right */
+        font-size: 1.6rem; /* Match "Grid" size in mock */
+    }
+    
+    .sign-in-btn {
+        display: inline-block; /* Visible on mobile */
+        order: 3;
+    }
+    
+    .sign-in-btn .btn {
+        padding: 8px 16px; /* Smaller mobile button */
+        font-size: 0.9rem;
+    }
+
+    .logo-icon {
+        display: none;
+    }
+}
+
+.logo-icon {
+    width: 32px;
+    height: 32px;
+}
+
+.main-nav {
+    display: none; /* Hidden on mobile by default */
+}
+
+/* Hero Section */
+.hero {
+    padding: 60px 0;
+    position: relative;
+    overflow: hidden;
+    /* Mobile Background */
+    background-image: url('../assets/img/Mobile-Header-background.png');
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: 100% auto; /* Fit width, auto height */
+}
+
+.bg-shape-right {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    background-color: var(--accent-color);
+    clip-path: circle(70% at 100% 0);
+    z-index: -1;
+    opacity: 0.3;
+}
+
+.hero-content {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #2d3436;
+}
+
+.highlight-word {
+    color: var(--highlight-red);
+    position: relative;
+    display: inline-block;
+}
+
+.highlight-word::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: -5px;
+    right: -5px;
+    height: 12px;
+    background-color: var(--highlight-mint);
+    z-index: -1;
+    border-radius: 4px;
+    opacity: 0.6;
+}
+
+/* Hero Grid Wrapper - Simplified */
+.hero-image-wrapper {
+    margin-top: 30px;
+    width: calc(100% + 40px); /* Break out of container padding (20px left + 20px right) */
+    margin-left: -20px;
+    position: relative;
+}
+
+.hero-main-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hero-overlay-btn {
+    position: absolute;
+    /* Mobile Positioning: Moves down into whitespace */
+    top: 80%; 
+    left: auto;
+    right: 12px; /* Close to edge */
+    transform: none;
+    box-shadow: 0 4px 15px rgba(94, 91, 240, 0.4);
+    z-index: 10;
+    
+    /* Smaller size for mobile */
+    padding: 5px 10px; 
+    font-size: 0.7rem; 
+}
+
+
+
+/* Desktop Styles */
+@media (min-width: 992px) {
+    .mobile-menu-icon {
+        display: none;
+    }
+    
+    .sign-in-btn {
+        display: inline-block; /* Visible on desktop */
+        order: 3;
+    }
+    
+    .logo {
+        order: 0; /* Default */
+        margin-right: 0;
+    }
+
+    .main-nav {
+        display: block;
+    }
+    
+    .main-nav ul {
+        display: flex;
+        gap: 30px;
+    }
+
+    .main-nav a {
+        font-weight: 500;
+        font-size: 0.95rem;
+    }
+
+    .hero {
+        padding: 80px 0;
+        background-image: none; /* Remove mobile background */
+    }
+    
+    .hero h1 {
+        font-size: 4rem;
+    }
+
+    .hero-image-wrapper {
+        max-width: 1000px;
+        margin: 50px auto 0;
+        width: 100%; /* Reset width */
+    }
+
+    .hero-overlay-btn {
+        /* Desktop Positioning: Adjusted down and left */
+        top: 82%; /* Increased Y */
+        left: 3%; /* Reduced X */
+        right: auto;
+        transform: translateY(-50%);
+        padding: 14px 40px; 
+        font-size: 1.1rem;
+    }
+    
+    .pricing-wiggle {
+        display: block;
+        position: absolute;
+        bottom: -30px; /* Peak out from bottom */
+        left: -40px; /* Peak out from left */
+        width: 120px;
+        z-index: -1; /* Behind card */
+    }
+}
+
+/* Features Section */
+.features {
+    padding: 80px 0;
+    background-color: var(--bg-white);
+}
+
+.features-header {
+    max-width: 600px;
+    margin-bottom: 60px;
+}
+
+.features-header h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #2d3436;
+}
+
+.features-header p {
+    color: var(--text-grey);
+    line-height: 1.6;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2x2 on Mobile */
+    gap: 20px; /* Reduced gap for mobile grid */
+}
+
+.feature-item h3 {
+    margin: 20px 0 10px;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.feature-item p {
+    color: var(--text-grey);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.icon-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.icon-circle img {
+    width: 24px;
+    height: 24px;
+}
+
+.icon-circle.pink { background-color: #ffeff1; color: #ff6b81; }
+.icon-circle.blue { background-color: #eaf2ff; color: #5e5bf0; }
+.icon-circle.purple { background-color: #f0eaff; color: #8c7ae6; }
+.icon-circle.green { background-color: #e6fffa; color: #00b894; }
+
+.btn-link {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid #e0e0e0;
+    padding: 8px 16px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+/* Pricing Section */
+.pricing {
+    padding: 80px 0;
+    background-color: var(--bg-white);
+    text-align: center;
+}
+
+.pricing-header h2 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.pricing-toggle {
+    margin-bottom: 50px;
+    color: var(--text-grey);
+    font-size: 1.1rem;
+}
+
+.toggle-link {
+    color: var(--primary-color);
+    font-weight: 700;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+.pricing-card {
+    border: 1px solid #eee;
+    padding: 40px 30px;
+    border-radius: 12px;
+    text-align: left;
+    transition: box-shadow 0.3s ease;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+}
+
+.pricing-card:hover {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.pricing-card.featured {
+    border-color: transparent;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.plan-name {
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.pricing-card.featured .plan-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.badge {
+    background-color: #f0f0f0;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    float: right;
+}
+
+.price {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 30px;
+    color: #2d3436;
+}
+
+.period {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-grey);
+    text-transform: uppercase;
+}
+
+.features-list {
+    margin-bottom: 40px;
+    flex-grow: 1; /* Push button to bottom */
+}
+
+.features-list li {
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+    color: var(--text-grey);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.check {
+    color: #fea47f; /* Orange check */
+    background: #fff0e6;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.7rem;
+}
+
+.btn-outline {
+    border: 1px solid #ddd;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.btn.full-width {
+    display: block;
+    text-align: center;
+}
+
+/* Footer */
+.main-footer {
+    padding: 80px 0 40px;
+    background-color: var(--bg-white);
+    border-top: 1px solid #f9f9f9;
+}
+
+/* Simplified Footer */
+.footer-center {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.copyright-text {
+    font-size: 0.9rem;
+    color: #333;
+    font-weight: 600;
+}
+
+.footer-links-simple {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-links-simple a {
+    color: #00b894; /* Greenish/Teal */
+    font-weight: 500;
+}
+
+.footer-email-large {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin: 20px 0;
+}
+
+.social-links-center {
+    display: flex;
+    gap: 30px;
+    margin-top: 10px;
+}
+
+
+/* Feature Icons: Remove fill, just icon */
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    /* Remove background colors */
+    background-color: transparent !important; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.icon-circle img {
+    width: 40px; /* Make icon larger since no bg */
+    height: 40px;
+}
+
+/* Wiggle Positioning */
+.pricing-card.featured {
+    position: relative; /* Context for wiggle */
+    border-color: transparent;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    z-index: 2;
+}
+
+.pricing-wiggle {
+    display: none; /* Hide on mobile by default */
+}
+
+/* Mobile Pricing: Last card (Corporate) blue */
+@media (max-width: 991px) {
+    .pricing-card:last-child {
+        background-color: var(--primary-color);
+        color: #fff;
+    }
+    
+    .pricing-card:last-child .plan-name,
+    .pricing-card:last-child .price,
+    .pricing-card:last-child .features-list li,
+    .pricing-card:last-child .btn-outline {
+        color: #fff;
+        border-color: #fff;
+    }
+    
+    .pricing-card:last-child .check {
+        background: rgba(255,255,255,0.2);
+        color: #fff;
+    }
+}
+
+/* Decorations */
+.deco-dots {
+    position: absolute;
+    top: 50px;
+    right: 20px;
+    z-index: -1;
+    opacity: 0.6;
+    width: 200px;
+}
+
+/* Footer Layout */
+.footer-auto-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    text-align: center;
+}
+
+/* Section visibility/ordering on Mobile to match "Perfect" look */
+.copyright-section { order: 1; color: #333; font-weight: 600; font-size: 0.9rem; }
+.links-section { order: 2; width: 100%; }
+.email-section { order: 3; }
+.social-section { order: 4; }
+.form-section { display: none; } /* Hidden on Mobile */
+
+.desktop-label { display: none; }
+.links-columns { display: none; }
+
+.links-mobile-simple {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.links-mobile-simple a { color: #00b894; font-weight: 500; }
+
+.footer-email-text {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary-color);
+}
+
+.social-links-inline {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.social-icon.circle-bg {
+    /* Mobile: Plain icons or circle? */
+    /* Previous mobile had plain. Desktop image shows yellow circles. */
+    /* Let's use plain for mobile to keep "perfect" look if possible, or circle is fine. */
+    width: 40px; 
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    /* No bg on mobile by default */
+}
+.social-icon img { height: 24px; width: 24px; }
+
+
+/* Desktop Footer Grid */
+@media (min-width: 992px) {
+    /* Restore missing Grid layouts */
+    .features-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+    }
+
+    .pricing-grid {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 1100px;
+        margin: 0 auto;
+        align-items: center; 
+    }
+    
+    .pricing-wiggle {
+        display: block;
+        position: absolute;
+        bottom: -30px;
+        left: -40px;
+        width: 120px;
+        z-index: -1;
+    }
+
+    .footer-auto-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: 
+            "social email"
+            "links form";
+        gap: 40px;
+        text-align: left;
+        align-items: start;
+    }
+    
+    .social-section { grid-area: social; justify-self: start; }
+    .email-section { grid-area: email; }
+    .links-section { grid-area: links; }
+    .form-section { grid-area: form; display: block; }
+    
+    .copyright-section { display: none; } /* Not in desktop reference */
+    .links-mobile-simple { display: none; }
+    
+    .desktop-label {
+        display: block;
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+        color: #999;
+        margin-bottom: 20px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+    
+    .links-columns {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+    
+    .link-col a {
+        display: block;
+        margin-bottom: 12px;
+        color: #333;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    /* Social Icons Desktop Style */
+    .social-icon.circle-bg:first-child {
+        background-color: var(--accent-color); /* Yellow circle for FB */
+    }
+    
+    .footer-email-text {
+        font-size: 2rem; /* Larger on desktop */
+    }
+    
+    /* Form Styling */
+    .footer-form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    .form-row {
+        display: flex;
+        gap: 15px;
+    }
+    .form-input-clean {
+        background: #f1f2f6;
+        border: none;
+        padding: 15px 20px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        flex: 1;
+        outline: none;
+    }
+    .form-row-full {
+        display: flex;
+        gap: 15px;
+    }
+    .input-with-icon {
+        position: relative;
+        flex-grow: 1;
+    }
+    .input-with-icon .edit-icon {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--primary-color);
+    }
+    .send-btn-large {
+        padding: 0 40px;
+        font-size: 1rem;
+        letter-spacing: 1px;
+    }
+}
+
+/* Visibility Utilities extracted or removed */
+
+.highlight-word {
+    display: inline-block;
+    position: relative;
+    /* Disable the old highlight if I decide to use the svg image fully */
+    /* z-index: 1; */
+}
+
+.highlight-word::after {
+    display: none; /* Hide the CSS underline in favor of SVG if desired, or keep both */
+}
+
+.monthly-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+
+
+.wave-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.main-footer {
+    border-top: none; /* Wave acts as transition */
+}
+
+
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.social-icon {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.2s ease;
+}
+
+.social-icon:hover {
+    opacity: 0.7;
+}
+
+.social-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
